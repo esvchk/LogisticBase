@@ -17,7 +17,7 @@ public class DataReaderImpl implements DataReader {
     private final Logger logger = LogManager.getLogger(DataReaderImpl.class);
 
     @Override
-    public List<String> read(Path path) throws AppException {
+    public List<String> readFile(Path path) throws AppException {
         try {
             return Files.readAllLines(path);
         } catch (IOException e) {
@@ -25,4 +25,6 @@ public class DataReaderImpl implements DataReader {
             throw new AppException("File cannot read",e);
         }
     }
+
+
 }

@@ -1,5 +1,7 @@
 Truck 1;Cheese,Milk,Cotted Cheese;MILK
-Truck 2;Pork,Turkey,Beef;MEAT
+Truck 2;
+Truck 3;Pork,Turkey,Beef;MEAT
+Truck 4;
 Truck 3;Coca-Cola,Sprite,Fanta;SODA
 Truck 4;Rum,Whiskey,Gin;ALCOHOL
 Truck 5;Banana,Orange,Apple;FRUITS

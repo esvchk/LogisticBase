@@ -6,5 +6,6 @@ import java.nio.file.Path;
 import java.util.List;
 
 public interface DataReader {
-    List<String> read(Path path) throws AppException;
+    List<String> readFile(Path path) throws AppException;
+
 }

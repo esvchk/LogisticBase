@@ -1,0 +1,16 @@
+Peach;FRUITS
+Grape;FRUITS
+Vodka;ALCOHOL
+Wine;ALCOHOL
+Candies;SWEETS
+Jellies;SWEETS
+Onion;VEGETABLES
+Cabage;VEGETABLES
+Chicken;MEAT
+Duck;MEAT
+Sparkling Water;SODA
+Energy Drink;SODA
+Sour cream;MILK
+Whiped cream;MILK
+Beans;CANNED_FOOD
+Pickles;CANNED_FOOD

@@ -1,21 +1,52 @@
 package com.innowise.course.model;
 
+import java.util.ConcurrentModificationException;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
 
 public class TruckQueue {
 
     private List<Truck> urgentService = new LinkedList<>();
     private List<Truck> normalService = new LinkedList<>();
+    private Lock lock = new ReentrantLock();
 
-    public void arrive(Truck truck){
-        boolean perishable = truck.getProducts().stream()
-                .findAny().get().getProductType().isPerishable();
-        if (perishable) {
-            urgentService.add(truck);
-        } else {
-            normalService.add(truck);
+    public void putOnQueue(Truck truck) {
+        lock.lock();
+        try {
+            if (!truck.getProducts().isEmpty()) {
+                boolean perishable = truck.getProducts().stream()
+                        .findAny().get().getProductType().isPerishable();
+                if (perishable) {
+                    urgentService.add(truck);
+                }
+            } else {
+                normalService.add(truck);
+            }
+
+        } catch (ConcurrentModificationException e) {
+            e.printStackTrace();
+        } finally {
+            lock.unlock();
         }
+
+    }
+
+    public void getFromQueue(Truck truck){
+        if (urgentService.contains(truck)) {
+            urgentService.remove(truck);
+        } else {
+            normalService.remove(truck);
+        }
+    }
+
+    public List<Truck> getUrgentService() {
+        return urgentService;
+    }
+
+    public List<Truck> getNormalService() {
+        return normalService;
     }
 
     @Override

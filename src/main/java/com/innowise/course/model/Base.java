@@ -1,10 +1,10 @@
 package com.innowise.course.model;
 
-import java.util.concurrent.Semaphore;
 
 public final class Base {
 
     private static final Base INSTANCE = new Base();
+    private final Parking parking = new Parking();
 
     private Base() {
     }
@@ -13,4 +13,7 @@ public final class Base {
         return INSTANCE;
     }
 
+    public Parking getParking() {
+        return parking;
+    }
 }

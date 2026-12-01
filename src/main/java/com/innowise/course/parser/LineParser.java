@@ -8,4 +8,5 @@ import java.util.List;
 public interface LineParser {
     List<Truck> parseLines(List<String> lines);
     List<Product> parseProducts(String products,String type);
+    List<Product> parseProductsForLoad(List<String> products);
 }
