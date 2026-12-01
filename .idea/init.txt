@@ -1,0 +1,8 @@
+Truck 1;Cheese,Milk,Cotted Cheese:MILK
+Truck 2;Pork,Turkey,Beef:MEAT
+Truck 3;Coca-Cola,Sprite,Fanta:SODA
+Truck 4;Rum,Whiskey,Gin:ALCOHOL
+Truck 5;Banana,Orange,Apple:FRUITS
+Truck 6;Tomato,Potato,Pepper:VEGETABLES
+Truck 7;Сanned stew,Olives,Tomato paste:CANNED_FOOD
+Truck 8;Mars,Snickers,Dark Chocolate:SWEETS
