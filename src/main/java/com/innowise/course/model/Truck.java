@@ -9,9 +9,14 @@ import java.util.concurrent.locks.ReentrantLock;
 public class Truck extends Thread{
     private String name;
     private boolean isServiced;
-    private List<String> products = new ArrayList<>();
+    private List<Product> products;
     private final Lock lock = new ReentrantLock(true);
 
+    public Truck(String name, List<Product> products, boolean isServiced) {
+        this.name = name;
+        this.products = products;
+        this.isServiced = isServiced;
+    }
 
     public boolean isServiced() {
         return isServiced;
@@ -53,5 +58,14 @@ public class Truck extends Thread{
 
     public void setServiced(boolean serviced) {
         isServiced = serviced;
+    }
+
+    @Override
+    public String toString() {
+        return "Truck{" +
+                "name='" + name + '\'' +
+                ", isServiced=" + isServiced +
+                ", products=" + products +
+                '}';
     }
 }

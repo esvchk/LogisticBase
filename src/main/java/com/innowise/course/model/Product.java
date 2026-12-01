@@ -8,4 +8,12 @@ public class Product {
         this.name = name;
         this.productType = productType;
     }
+
+    @Override
+    public String toString() {
+        return "Product{" +
+                "name='" + name + '\'' +
+                ", productType=" + productType +
+                '}';
+    }
 }
