@@ -1,5 +1,7 @@
 package com.innowise.course.model;
 
+import com.innowise.course.exception.AppException;
+
 import java.util.ConcurrentModificationException;
 import java.util.LinkedList;
 import java.util.List;
@@ -15,15 +17,14 @@ public class TruckQueue {
     public void putOnQueue(Truck truck) {
         lock.lock();
         try {
-            if (!truck.getProducts().isEmpty()) {
-                boolean perishable = truck.getProducts().stream()
-                        .anyMatch(product -> product.getProductType().isPerishable());
-                if (perishable) {
-                    urgentService.add(truck);
-                } else {
-                    normalService.add(truck);
-                }
+            boolean perishable = truck.getProducts().stream()
+                    .anyMatch(product -> product.getProductType().isPerishable());
+            if (perishable) {
+                urgentService.add(truck);
+            } else {
+                normalService.add(truck);
             }
+
         } catch (ConcurrentModificationException e) {
             e.printStackTrace();
         } finally {
@@ -33,10 +34,15 @@ public class TruckQueue {
     }
 
     public Truck getFromQueue(){
-        if (urgentService.stream().findAny().isPresent()) {
-          return urgentService.stream().findFirst().get();
-        } else {
-            return normalService.stream().findFirst().get();
+        lock.lock();
+        try {
+            if (urgentService.stream().findAny().isPresent()) {
+                return urgentService.removeFirst();
+            } else {
+                return normalService.removeFirst();
+            }
+        } finally {
+            lock.lock();
         }
     }
 
