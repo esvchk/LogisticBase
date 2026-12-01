@@ -55,6 +55,9 @@ public class Truck extends Thread{
         }
     }
 
+    public List<Product> getProducts() {
+        return products;
+    }
 
     public void setServiced(boolean serviced) {
         isServiced = serviced;

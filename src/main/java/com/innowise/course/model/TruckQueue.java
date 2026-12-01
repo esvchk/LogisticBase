@@ -9,15 +9,20 @@ public class TruckQueue {
     private List<Truck> normalService = new LinkedList<>();
 
     public void arrive(Truck truck){
-//        boolean perishable = truck.getProducts().stream()
-//                .findAny().get().isPerishable();
-//        if (perishable) {
-//            urgentService.add(truck);
-//        } else {
-//            normalService.add(truck);
-//        }
+        boolean perishable = truck.getProducts().stream()
+                .findAny().get().getProductType().isPerishable();
+        if (perishable) {
+            urgentService.add(truck);
+        } else {
+            normalService.add(truck);
+        }
     }
 
-
-
+    @Override
+    public String toString() {
+        return "TruckQueue{" +
+                "urgentService=" + urgentService +
+                ", normalService=" + normalService +
+                '}';
+    }
 }

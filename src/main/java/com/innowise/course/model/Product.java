@@ -9,6 +9,10 @@ public class Product {
         this.productType = productType;
     }
 
+    public ProductType getProductType() {
+        return productType;
+    }
+
     @Override
     public String toString() {
         return "Product{" +
