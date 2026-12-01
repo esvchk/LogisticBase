@@ -14,7 +14,7 @@ public class Truck extends Thread{
 
     @Override
     public void run(){
-        Base.getInstance().getParking().park(this);
+        Base.getInstance().getParking().getTruckQueue().putOnQueue(this);
     }
 
     public List<Product> getProducts() {

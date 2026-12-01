@@ -2,19 +2,15 @@ package com.innowise.course.model;
 
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.Lock;
-import java.util.concurrent.locks.ReentrantLock;
+
 
 public class Parking  {
     static final boolean[] SPACE = new boolean[2];
     static final Semaphore SEMAPHORE = new Semaphore(2, true);
     private final TruckQueue truckQueue;
-    private final Terminal terminal;
 
-
-    public Parking(TruckQueue truckQueue, Terminal terminal) {
+    public Parking(TruckQueue truckQueue) {
         this.truckQueue = truckQueue;
-        this.terminal = terminal;
     }
 
     public void park(Truck truck) {
@@ -44,7 +40,4 @@ public class Parking  {
         return truckQueue;
     }
 
-    public Terminal getTerminal() {
-        return terminal;
-    }
 }

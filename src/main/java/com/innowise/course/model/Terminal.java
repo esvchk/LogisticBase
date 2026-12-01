@@ -1,6 +1,5 @@
 package com.innowise.course.model;
 
-import com.innowise.course.exception.AppException;
 import com.innowise.course.parser.LineParser;
 
 import java.util.List;
@@ -8,6 +7,7 @@ import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
 public class Terminal extends Thread {
+
     private final TruckQueue queue = Base.getInstance().getParking().getTruckQueue();
     private final LineParser parser;
     private final List<String> productsForLoading;
@@ -28,7 +28,6 @@ public class Terminal extends Thread {
             serviceTruck(normalTruck);
         }
     }
-
 
     public void serviceTruck(Truck truck){
         lock.lock();
