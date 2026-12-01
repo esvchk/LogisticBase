@@ -8,10 +8,10 @@ import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
 public class Terminal extends Thread {
-    private TruckQueue queue = Base.getInstance().getParking().getTruckQueue();
+    private final TruckQueue queue = Base.getInstance().getParking().getTruckQueue();
     private final LineParser parser;
     private final List<String> productsForLoading;
-    private Lock lock = new ReentrantLock(false);
+    private final Lock lock = new ReentrantLock(false);
 
     public Terminal(LineParser parser, List<String> productsForLoading) {
         this.parser = parser;
@@ -33,6 +33,7 @@ public class Terminal extends Thread {
 
 
     public void serviceTruck(Truck truck){
+        lock.lock();
         if (truck.getProducts().isEmpty()) {
             List<Product> products = parser.parseProductsForLoad(productsForLoading);
             truck.setProducts(products);
@@ -40,7 +41,9 @@ public class Terminal extends Thread {
         } else {
             List<Product> productsForRemove = truck.getProducts();
             truck.getProducts().removeAll(productsForRemove);
+            truck.setServiced(true);
         }
+        lock.unlock();
     }
 
 }

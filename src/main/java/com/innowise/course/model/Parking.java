@@ -8,7 +8,7 @@ import java.util.concurrent.locks.ReentrantLock;
 public class Parking  {
     static final boolean[] SPACE = new boolean[2];
     static final Semaphore SEMAPHORE = new Semaphore(2, true);
-    private Lock lock = new ReentrantLock();
+    private final Lock lock = new ReentrantLock(false);
     private final TruckQueue truckQueue;
     private final Terminal terminal;
 

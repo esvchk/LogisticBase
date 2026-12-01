@@ -7,12 +7,9 @@ public class Truck extends Thread{
     private List<Product> products;
     private boolean serviced;
 
-
-
     public Truck(String name, List<Product> products) {
         this.name = name;
         this.products = products;
-
     }
 
     @Override
@@ -24,9 +21,6 @@ public class Truck extends Thread{
         return products;
     }
 
-    public boolean isServiced() {
-        return serviced;
-    }
 
     public void setServiced(boolean serviced) {
         this.serviced = serviced;

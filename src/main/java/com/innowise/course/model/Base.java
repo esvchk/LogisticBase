@@ -4,7 +4,7 @@ package com.innowise.course.model;
 public final class Base {
 
     private static final Base INSTANCE = new Base();
-    private final Parking parking = new Parking();
+    private Parking parking;
 
     private Base() {
     }
