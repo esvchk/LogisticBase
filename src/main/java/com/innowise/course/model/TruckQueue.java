@@ -33,11 +33,11 @@ public class TruckQueue {
 
     }
 
-    public void getFromQueue(Truck truck){
-        if (urgentService.contains(truck)) {
-            urgentService.remove(truck);
+    public Truck getFromQueue(){
+        if (urgentService.stream().findAny().isPresent()) {
+          return urgentService.stream().findFirst().get();
         } else {
-            normalService.remove(truck);
+            return normalService.stream().findFirst().get();
         }
     }
 

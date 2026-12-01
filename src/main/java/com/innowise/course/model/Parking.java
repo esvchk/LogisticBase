@@ -8,7 +8,6 @@ import java.util.concurrent.locks.ReentrantLock;
 public class Parking  {
     static final boolean[] SPACE = new boolean[2];
     static final Semaphore SEMAPHORE = new Semaphore(2, true);
-    private final Lock lock = new ReentrantLock(false);
     private final TruckQueue truckQueue;
     private final Terminal terminal;
 
@@ -19,7 +18,6 @@ public class Parking  {
     }
 
     public void park(Truck truck) {
-        lock.lock();
         try {
             SEMAPHORE.acquire();
             int placeNumber = -1;
@@ -38,8 +36,6 @@ public class Parking  {
             SPACE[placeNumber] = false;
         } catch (InterruptedException e) {
             e.printStackTrace();
-        } finally {
-            lock.unlock();
         }
 
     }

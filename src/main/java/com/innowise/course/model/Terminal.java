@@ -20,13 +20,11 @@ public class Terminal extends Thread {
 
     @Override
     public void run() {
-        List<Truck> urgentQueue = queue.getUrgentService();
-        List<Truck> normalQueue = queue.getNormalService();
-        if (!urgentQueue.isEmpty()) {
-            Truck perishableTruck = urgentQueue.getLast();
+        if (!queue.getUrgentService().isEmpty()) {
+            Truck perishableTruck = queue.getFromQueue();
             serviceTruck(perishableTruck);
         } else {
-            Truck normalTruck = normalQueue.getLast();
+            Truck normalTruck = queue.getFromQueue();
             serviceTruck(normalTruck);
         }
     }
