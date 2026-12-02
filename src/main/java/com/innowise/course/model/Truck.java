@@ -1,11 +1,15 @@
 package com.innowise.course.model;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.util.List;
 
 public class Truck extends Thread{
     private String name;
     private List<Product> products;
     private boolean serviced;
+    private final Logger logger = LogManager.getLogger(Truck.class);
 
     public Truck(String name, List<Product> products) {
         this.name = name;
@@ -14,13 +18,15 @@ public class Truck extends Thread{
 
     @Override
     public void run(){
-        Base.getInstance().getParking().getTruckQueue().putOnQueue(this);
+        logger.info("Truck {} arrived on Base",Thread.currentThread().getName());
+        Base.getInstance().tryToPark(this);
+
+
     }
 
     public List<Product> getProducts() {
         return products;
     }
-
 
     public void setServiced(boolean serviced) {
         this.serviced = serviced;

@@ -1,10 +1,7 @@
 package com.innowise.course.model;
 
-import com.innowise.course.exception.AppException;
 
-import java.util.ConcurrentModificationException;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -12,6 +9,7 @@ public class TruckQueue {
 
     private List<Truck> urgentService = new LinkedList<>();
     private List<Truck> normalService = new LinkedList<>();
+    private Queue<Truck> queue = new PriorityQueue<>();
     private Lock lock = new ReentrantLock();
 
     public void putOnQueue(Truck truck) {
@@ -30,7 +28,6 @@ public class TruckQueue {
         } finally {
             lock.unlock();
         }
-
     }
 
     public Truck getFromQueue(){

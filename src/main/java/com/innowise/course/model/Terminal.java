@@ -8,7 +8,6 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public class Terminal extends Thread {
 
-    private final TruckQueue queue = Base.getInstance().getParking().getTruckQueue();
     private final LineParser parser;
     private final List<String> productsForLoading;
     private final Lock lock = new ReentrantLock(false);
@@ -20,11 +19,11 @@ public class Terminal extends Thread {
 
     @Override
     public void run() {
-        if (!queue.getUrgentService().isEmpty()) {
-            Truck perishableTruck = queue.getFromQueue();
+        if (!Base.getInstance().getQueue().getUrgentService().isEmpty()) {
+            Truck perishableTruck = Base.getInstance().getQueue().getFromQueue();
             serviceTruck(perishableTruck);
         } else {
-            Truck normalTruck = queue.getFromQueue();
+            Truck normalTruck = Base.getInstance().getQueue().getFromQueue();
             serviceTruck(normalTruck);
         }
     }
