@@ -15,6 +15,7 @@ public class Truck extends Thread{
     public Truck(String name, List<Product> products) {
         this.name = name;
         this.products = products;
+
     }
 
     @Override
@@ -36,7 +37,6 @@ public class Truck extends Thread{
     }
 
     public boolean hasPerishedProducts() {
-        hasPerishedProducts = products.stream().anyMatch(product -> product.getProductType().isPerishable());
         return hasPerishedProducts;
     }
 
