@@ -10,6 +10,7 @@ public class Truck extends Thread{
     private List<Product> products;
     private boolean serviced;
     private final Logger logger = LogManager.getLogger(Truck.class);
+    private boolean hasPerishedProducts;
 
     public Truck(String name, List<Product> products) {
         this.name = name;
@@ -20,8 +21,6 @@ public class Truck extends Thread{
     public void run(){
         logger.info("Truck {} arrived on Base",Thread.currentThread().getName());
         Base.getInstance().tryToPark(this);
-
-
     }
 
     public List<Product> getProducts() {
@@ -34,6 +33,11 @@ public class Truck extends Thread{
 
     public void setProducts(List<Product> products) {
         this.products = products;
+    }
+
+    public boolean hasPerishedProducts() {
+        hasPerishedProducts = products.stream().anyMatch(product -> product.getProductType().isPerishable());
+        return hasPerishedProducts;
     }
 
     @Override

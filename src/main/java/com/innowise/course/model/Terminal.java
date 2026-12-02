@@ -6,27 +6,18 @@ import java.util.List;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
-public class Terminal extends Thread {
+public class Terminal{
 
     private final LineParser parser;
     private final List<String> productsForLoading;
-    private final Lock lock = new ReentrantLock(false);
+    private final Lock lock = new ReentrantLock(true);
+    private boolean occupied;
 
     public Terminal(LineParser parser, List<String> productsForLoading) {
         this.parser = parser;
         this.productsForLoading = productsForLoading;
     }
 
-    @Override
-    public void run() {
-        if (!Base.getInstance().getQueue().getUrgentService().isEmpty()) {
-            Truck perishableTruck = Base.getInstance().getQueue().getFromQueue();
-            serviceTruck(perishableTruck);
-        } else {
-            Truck normalTruck = Base.getInstance().getQueue().getFromQueue();
-            serviceTruck(normalTruck);
-        }
-    }
 
     public void serviceTruck(Truck truck){
         lock.lock();
@@ -36,10 +27,17 @@ public class Terminal extends Thread {
             truck.setServiced(true);
         } else {
             List<Product> productsForRemove = truck.getProducts();
-            truck.getProducts().removeAll(productsForRemove);
+            productsForRemove.clear();
             truck.setServiced(true);
         }
         lock.unlock();
     }
 
+    public void setOccupied(boolean occupied) {
+        this.occupied = occupied;
+    }
+
+    public boolean isOccupied() {
+        return occupied;
+    }
 }

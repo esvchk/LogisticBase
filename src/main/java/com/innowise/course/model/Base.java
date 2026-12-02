@@ -4,6 +4,8 @@ package com.innowise.course.model;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Lock;
@@ -16,8 +18,9 @@ public final class Base {
     private static final boolean[] SPACE = new boolean[2];
     private static final Semaphore SEMAPHORE = new Semaphore(2, true);
     private final Logger logger = LogManager.getLogger(Base.class);
-    private final Lock lock = new ReentrantLock(false);
-    private Terminal terminal;
+    private final Lock lock = new ReentrantLock(true);
+    private final List<Terminal> terminals = new ArrayList<>();
+
 
     private Base() {
         queue = new TruckQueue();
@@ -27,12 +30,10 @@ public final class Base {
     public void tryToPark(Truck truck) {
         try {
             SEMAPHORE.acquire();
-            int placeNumber = -1;
             for (int i = 0; i < SPACE.length; i++) {
                 if (!(SPACE[i])) {
                     SPACE[i] = true;
-                    placeNumber = i;
-                    logger.info("Truck {} took a place on parking",Thread.currentThread().getName());
+                    logger.info("Truck {} took a place on parking", Thread.currentThread().getName());
                     break;
                 } else {
                     queue.putOnQueue(truck);
@@ -41,18 +42,51 @@ public final class Base {
                 }
             }
             TimeUnit.SECONDS.sleep(3);
-            SPACE[placeNumber] = false;
+            clearSpace();
+            tryToGetService(truck);
         } catch (InterruptedException e) {
-            logger.error("Thread {} was interrupted",Thread.currentThread().getName(),e);
+            logger.error("Thread {} was interrupted", Thread.currentThread().getName(), e);
         }
+    }
 
+    public void tryToGetService(Truck truck) {
+        lock.lock();
+        try {
+            if (truck.equals(queue.getFromQueue())) {
+                for (Terminal terminal : terminals) {
+                    if (!terminal.isOccupied()) {
+                        terminal.setOccupied(true);
+                        terminal.serviceTruck(truck);
+                        terminal.setOccupied(false);
+                    }
+                }
+            }
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    public void clearSpace() {
+        lock.lock();
+        try {
+            for (int i = 0; i < SPACE.length; i++) {
+                if (SPACE[i]) {
+                    SPACE[i] = false;
+                    logger.info("Truck {}, left parking ", Thread.currentThread().getName());
+                    break;
+                }
+            }
+        } finally {
+            lock.unlock();
+        }
+        SEMAPHORE.release();
     }
 
     public static Base getInstance() {
         return INSTANCE;
     }
 
-    public TruckQueue getQueue(){
+    public TruckQueue getQueue() {
         return queue;
     }
 }
