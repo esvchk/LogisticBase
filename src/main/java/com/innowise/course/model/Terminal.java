@@ -21,16 +21,19 @@ public class Terminal{
 
     public void serviceTruck(Truck truck){
         lock.lock();
-        if (truck.getProducts().isEmpty()) {
-            List<Product> products = parser.parseProductsForLoad(productsForLoading);
-            truck.setProducts(products);
+        try {
+            if (truck.getProducts().isEmpty()) {
+                List<Product> products = parser.parseProductsForLoad(productsForLoading);
+                truck.setProducts(products);
+            } else {
+                List<Product> productsForRemove = truck.getProducts();
+                productsForRemove.clear();
+            }
             truck.setServiced(true);
-        } else {
-            List<Product> productsForRemove = truck.getProducts();
-            productsForRemove.clear();
-            truck.setServiced(true);
+        } finally {
+            lock.unlock();
         }
-        lock.unlock();
+
     }
 
     public void setOccupied(boolean occupied) {

@@ -7,15 +7,13 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public class TruckQueue {
 
-    private Queue<Truck> queue = new PriorityQueue<>(Comparator.comparing(Truck::hasPerishedProducts));
+    private Queue<Truck> queue = new PriorityQueue<>(Comparator.comparing(Truck::hasPerishedProducts).reversed());
     private Lock lock = new ReentrantLock();
 
     public void putOnQueue(Truck truck) {
         lock.lock();
         try {
             queue.add(truck);
-        } catch (ConcurrentModificationException e) {
-            e.printStackTrace();
         } finally {
             lock.unlock();
         }

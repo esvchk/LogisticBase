@@ -4,8 +4,7 @@ package com.innowise.course.model;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Lock;
@@ -41,28 +40,50 @@ public final class Base {
                             Thread.currentThread().getName());
                 }
             }
-            TimeUnit.SECONDS.sleep(3);
-            clearSpace();
             tryToGetService(truck);
+            clearSpace();
         } catch (InterruptedException e) {
             logger.error("Thread {} was interrupted", Thread.currentThread().getName(), e);
         }
     }
 
-    public void tryToGetService(Truck truck) {
+    public Terminal getFreeTerminal(){
         lock.lock();
         try {
-            if (truck.equals(queue.getFromQueue())) {
-                for (Terminal terminal : terminals) {
-                    if (!terminal.isOccupied()) {
-                        terminal.setOccupied(true);
-                        terminal.serviceTruck(truck);
-                        terminal.setOccupied(false);
-                    }
+            for (Terminal terminal : terminals){
+                if (!terminal.isOccupied()) {
+                    terminal.setOccupied(true);
+                    return terminal;
                 }
             }
+            return null;
         } finally {
             lock.unlock();
+        }
+    }
+
+    public void clearTerminal(Terminal terminal){
+        lock.lock();
+        try {
+            terminal.setOccupied(false);
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    public void tryToGetService(Truck truck) {
+        try {
+            Terminal terminal;
+            while ((terminal = getFreeTerminal()) == null){
+                TimeUnit.SECONDS.sleep(2);
+            }
+            try {
+                terminal.serviceTruck(truck);
+            } finally {
+                clearTerminal(terminal);
+            }
+        } catch (InterruptedException e) {
+            logger.error("Thread was interrupted",e);
         }
     }
 
