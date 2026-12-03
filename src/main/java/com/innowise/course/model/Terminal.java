@@ -14,7 +14,7 @@ public class Terminal{
     private final List<String> productsForLoading;
     private final Lock lock = new ReentrantLock(true);
     private boolean occupied;
-    private Logger logger = LogManager.getLogger(Terminal.class);
+    private final Logger logger = LogManager.getLogger(Terminal.class);
 
     public Terminal(LineParser parser, List<String> productsForLoading) {
         this.parser = parser;
@@ -48,4 +48,6 @@ public class Terminal{
     public boolean isOccupied() {
         return occupied;
     }
+
+
 }

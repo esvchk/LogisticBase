@@ -42,9 +42,6 @@ public class Truck extends Thread{
         return hasPerishedProducts;
     }
 
-    public boolean isServiced() {
-        return serviced;
-    }
 
     @Override
     public String toString() {

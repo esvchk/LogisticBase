@@ -41,10 +41,6 @@ public class TruckQueue {
         }
     }
 
-    public boolean isEmpty(){
-        return queue.isEmpty();
-    }
-
     public void removeFromQueue(Truck truck) {
         lock.lock();
         try {

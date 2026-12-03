@@ -14,12 +14,12 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public final class Base {
 
-    private static final Base INSTANCE = new Base();
+    private static Base INSTANCE;
     private static TruckQueue queue;
-    private static final boolean[] space = new boolean[2];
-    private static final Semaphore semaphore = new Semaphore(2, true);
+    private static final boolean[] space = new boolean[3];
+    private static final Semaphore semaphore = new Semaphore(3, true);
     private final Logger logger = LogManager.getLogger(Base.class);
-    private final Lock lock = new ReentrantLock(true);
+    private static final Lock lock = new ReentrantLock(true);
     private final List<Terminal> terminals = new ArrayList<>();
 
 
@@ -38,7 +38,7 @@ public final class Base {
         try {
             lock.lock();
             try{
-                if (semaphore.availablePermits() == 0) {
+                if (semaphore.availablePermits() == 0 && !queue.contains(truck)) {
                     queue.putOnQueue(truck);
                     logger.info("Parking is full, Truck {} took a place in queue ", truck);
                 }
@@ -46,15 +46,16 @@ public final class Base {
                 lock.unlock();
             }
             semaphore.acquire();
-            if (queue.contains(truck)) {
-                Truck firstInQueue = queue.getFirstTruck();
-                if (firstInQueue != null && firstInQueue != truck) {
-                    semaphore.release();
-                    TimeUnit.MILLISECONDS.sleep(50);
-                    tryToPark(truck);
-                    return;
+                if (queue.contains(truck)) {
+                    Truck firstInQueue = queue.getFirstTruck();
+                    if (firstInQueue != null && firstInQueue != truck) {
+                        semaphore.release();
+                        TimeUnit.MILLISECONDS.sleep(50);
+                        tryToPark(truck);
+                        return;
+                    }
                 }
-            }
+
             lock.lock();
             try {
                 for (int i = 0; i < space.length; i++) {
@@ -68,8 +69,10 @@ public final class Base {
             } finally {
                 lock.unlock();
             }
+
             goToService(truck);
             clearParkingPlace();
+
             logger.info("Truck {}, left parking ", truck);
         } catch (InterruptedException e) {
             logger.error("Thread {} was interrupted", Thread.currentThread().getName(), e);
@@ -83,7 +86,7 @@ public final class Base {
                 TimeUnit.MILLISECONDS.sleep(50);
             }
             try {
-                logger.info("Terminal{} was occupied by truck {}", terminal, truck);
+                logger.info("Terminal was occupied by truck {}",truck);
                 terminal.serviceTruck(truck);
             } finally {
                 clearTerminal(terminal);
@@ -134,10 +137,22 @@ public final class Base {
 
 
     public static Base getInstance() {
+        if (INSTANCE == null) {
+            lock.lock();
+            try{
+                if (INSTANCE == null) {
+                    INSTANCE = new Base();
+                }
+            } finally {
+                lock.unlock();
+            }
+        }
         return INSTANCE;
     }
 
     public static TruckQueue getQueue() {
         return queue;
     }
+
+
 }
