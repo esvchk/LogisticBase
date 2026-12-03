@@ -15,12 +15,14 @@ public class Truck extends Thread{
     public Truck(String name, List<Product> products) {
         this.name = name;
         this.products = products;
+        this.hasPerishedProducts = products.stream()
+                .anyMatch(product -> product.getProductType().isPerishable());
 
     }
 
     @Override
     public void run(){
-        logger.info("Truck {} arrived on Base",Thread.currentThread().getName());
+        logger.info("Truck {} arrived on Base",this);
         Base.getInstance().tryToPark(this);
     }
 
@@ -40,11 +42,15 @@ public class Truck extends Thread{
         return hasPerishedProducts;
     }
 
+    public boolean isServiced() {
+        return serviced;
+    }
+
     @Override
     public String toString() {
         return "Truck{" +
                 "name='" + name + '\'' +
-                ", products=" + products +
+                ", hasPerishedProducts=" + hasPerishedProducts +
                 '}';
     }
 }

@@ -1,6 +1,8 @@
 package com.innowise.course.model;
 
 import com.innowise.course.parser.LineParser;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 import java.util.concurrent.locks.Lock;
@@ -12,6 +14,7 @@ public class Terminal{
     private final List<String> productsForLoading;
     private final Lock lock = new ReentrantLock(true);
     private boolean occupied;
+    private Logger logger = LogManager.getLogger(Terminal.class);
 
     public Terminal(LineParser parser, List<String> productsForLoading) {
         this.parser = parser;
@@ -20,6 +23,7 @@ public class Terminal{
 
 
     public void serviceTruck(Truck truck){
+        logger.info("Truck {} , arrived in terminal ",truck);
         lock.lock();
         try {
             if (truck.getProducts().isEmpty()) {
@@ -30,6 +34,7 @@ public class Terminal{
                 productsForRemove.clear();
             }
             truck.setServiced(true);
+            logger.info("Truck {} has been serviced",truck);
         } finally {
             lock.unlock();
         }

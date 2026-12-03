@@ -2,9 +2,9 @@ Truck 1;Cheese,Milk,Cotted Cheese;MILK
 Truck 2;
 Truck 3;Pork,Turkey,Beef;MEAT
 Truck 4;
-Truck 3;Coca-Cola,Sprite,Fanta;SODA
-Truck 4;Rum,Whiskey,Gin;ALCOHOL
-Truck 5;Banana,Orange,Apple;FRUITS
-Truck 6;Tomato,Potato,Pepper;VEGETABLES
-Truck 7;Сanned stew,Olives,Tomato paste;CANNED_FOOD
-Truck 8;Mars,Snickers,Dark Chocolate;SWEETS
+Truck 5;Coca-Cola,Sprite,Fanta;SODA
+Truck 6;Rum,Whiskey,Gin;ALCOHOL
+Truck 7;Banana,Orange,Apple;FRUITS
+Truck 8;Tomato,Potato,Pepper;VEGETABLES
+Truck 9;Сanned stew,Olives,Tomato paste;CANNED_FOOD
+Truck 10;Mars,Snickers,Dark Chocolate;SWEETS
